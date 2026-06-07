@@ -34,54 +34,73 @@ export default function RegisterView({ onSuccessTokenOrNavigateLogin }) {
   };
 
   return (
-    <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center px-4">
-      <div className="w-full max-w-[400px]">
+    <div style={{ minHeight: 'calc(100vh - 4rem)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 16px' }}>
+      <div style={{ width: '100%', maxWidth: 560 }}>
 
-        <div className="flex flex-col items-center mb-8">
-          <span
-            className="h-14 w-14 rounded-2xl flex items-center justify-center mb-4 shadow-glow"
-            style={{ background: 'linear-gradient(135deg,#6366f1,#4f46e5)' }}
-          >
-            <UserPlus size={20} color="white" />
+        {/* Header */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 36 }}>
+          <span style={{
+            height: 64, width: 64, borderRadius: 18,
+            background: 'linear-gradient(135deg,#6366f1,#4f46e5)',
+            boxShadow: '0 0 32px rgba(99,102,241,0.45)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20,
+          }}>
+            <UserPlus size={26} color="white" />
           </span>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Create account</h1>
-          <p className="text-white/40 text-sm mt-1">Join VideoHub and start sharing</p>
+          <h1 style={{ fontSize: 28, fontWeight: 800, color: '#fff', letterSpacing: '-0.02em', margin: 0 }}>Create account</h1>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 15, marginTop: 8 }}>Join VTUBE and start sharing</p>
         </div>
 
-        <div className="neu-card p-7">
-          <form onSubmit={handleRegister} className="space-y-4">
+        {/* Card */}
+        <div style={{
+          background: '#11111c',
+          border: '1.5px solid rgba(99,102,241,0.25)',
+          borderRadius: 20,
+          padding: '40px 44px',
+          boxShadow: '0 0 0 1px rgba(255,255,255,0.03) inset, 0 8px 48px rgba(0,0,0,0.5), 0 0 40px rgba(99,102,241,0.07)',
+        }}>
+          <form onSubmit={handleRegister}>
 
-            <div>
-              <label className="block text-xs font-semibold text-white/50 uppercase tracking-wider mb-2">Username</label>
+            <div style={{ marginBottom: 24 }}>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>
+                Username
+              </label>
               <input
                 value={username}
                 onChange={e => setUsername(e.target.value)}
-                className="neu-input w-full px-4 py-2.5 text-sm"
+                className="neu-input"
+                style={{ width: '100%', padding: '14px 16px', fontSize: 15, borderRadius: 12, boxSizing: 'border-box' }}
                 placeholder="your_username"
                 autoComplete="username"
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-white/50 uppercase tracking-wider mb-2">Email</label>
+            <div style={{ marginBottom: 24 }}>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>
+                Email
+              </label>
               <input
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 type="email"
-                className="neu-input w-full px-4 py-2.5 text-sm"
+                className="neu-input"
+                style={{ width: '100%', padding: '14px 16px', fontSize: 15, borderRadius: 12, boxSizing: 'border-box' }}
                 placeholder="you@example.com"
                 autoComplete="email"
               />
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-white/50 uppercase tracking-wider mb-2">Password</label>
-              <div className="relative">
+            <div style={{ marginBottom: 28 }}>
+              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 10 }}>
+                Password
+              </label>
+              <div style={{ position: 'relative' }}>
                 <input
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   type={showPw ? 'text' : 'password'}
-                  className="neu-input w-full px-4 py-2.5 pr-11 text-sm"
+                  className="neu-input"
+                  style={{ width: '100%', padding: '14px 48px 14px 16px', fontSize: 15, borderRadius: 12, boxSizing: 'border-box' }}
                   placeholder="••••••••"
                   autoComplete="new-password"
                 />
@@ -89,39 +108,31 @@ export default function RegisterView({ onSuccessTokenOrNavigateLogin }) {
                   type="button"
                   onClick={() => setShowPw(v => !v)}
                   tabIndex={-1}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition"
+                  style={{ position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.3)', display: 'flex', padding: 0 }}
                 >
-                  {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPw ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
 
             {error && (
-              <div
-                className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm"
-                style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.25)', color: '#fca5a5' }}
-              >
-                <AlertCircle size={15} className="shrink-0" />
-                {error}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, borderRadius: 12, padding: '12px 16px', marginBottom: 20, background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', color: '#fca5a5', fontSize: 14 }}>
+                <AlertCircle size={16} style={{ flexShrink: 0 }} /> {error}
               </div>
             )}
 
-            <button type="submit" disabled={busy} className="btn-primary w-full py-2.5 text-sm mt-1">
+            <button type="submit" disabled={busy} className="btn-primary" style={{ width: '100%', padding: '14px', fontSize: 15, borderRadius: 12 }}>
               {busy
-                ? <span className="flex items-center justify-center gap-2"><Loader2 size={15} className="animate-spin" /> Creating account…</span>
+                ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}><Loader2 size={16} className="animate-spin" /> Creating account…</span>
                 : 'Create account'}
             </button>
           </form>
 
-          <div
-            className="mt-5 pt-5 text-center text-sm text-white/40"
-            style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}
-          >
+          <div style={{ marginTop: 28, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,0.07)', textAlign: 'center', fontSize: 14, color: 'rgba(255,255,255,0.4)' }}>
             Already have an account?{' '}
             <button
               onClick={onSuccessTokenOrNavigateLogin}
-              className="font-semibold transition"
-              style={{ color: '#818cf8' }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#818cf8', fontWeight: 600, fontSize: 14 }}
               onMouseEnter={e => e.target.style.color = '#a5b4fc'}
               onMouseLeave={e => e.target.style.color = '#818cf8'}
             >

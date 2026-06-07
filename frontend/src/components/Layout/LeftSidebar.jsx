@@ -1,71 +1,88 @@
-import { Home, Upload, User, LogIn, UserPlus, Wifi } from 'lucide-react';
+import { Home, Upload, User, LogIn, UserPlus, Sparkles } from 'lucide-react';
 
-const NAV = [
-  { id: 'home',     label: 'Home',     Icon: Home,     auth: false, guest: false },
-  { id: 'upload',   label: 'Upload',   Icon: Upload,   auth: true,  guest: false },
-  { id: 'profile',  label: 'Profile',  Icon: User,     auth: true,  guest: false },
-  { id: 'login',    label: 'Sign in',  Icon: LogIn,    auth: false, guest: true  },
-  { id: 'register', label: 'Register', Icon: UserPlus, auth: false, guest: true  },
-];
+const NAV_MAIN  = [{ id: 'home',     label: 'Home',     Icon: Home     }];
+const NAV_AUTH  = [{ id: 'upload',   label: 'Upload',   Icon: Upload   },
+                   { id: 'profile',  label: 'Profile',  Icon: User     }];
+const NAV_GUEST = [{ id: 'login',    label: 'Sign in',  Icon: LogIn    },
+                   { id: 'register', label: 'Register', Icon: UserPlus }];
+
+function NavItem({ id, label, Icon, active, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onClick(id)}
+      className={`sidebar-item${active ? ' active' : ''}`}
+    >
+      <Icon className="sidebar-icon" />
+      {label}
+    </button>
+  );
+}
 
 export default function LeftSidebar({ page, setPage, userToken }) {
   const isAuth = !!userToken;
-  const visible = NAV.filter(item => {
-    if (item.auth  && !isAuth) return false;
-    if (item.guest &&  isAuth) return false;
-    return true;
-  });
 
   return (
     <aside
-      className="fixed left-0 top-14 bottom-0 w-60 z-30 flex flex-col"
+      className="sidebar fixed left-0 top-16 bottom-0 z-30 flex flex-col"
       style={{
-        background: 'rgba(19,19,31,0.9)',
-        backdropFilter: 'blur(20px)',
+        background: 'rgba(10,10,18,0.95)',
+        backdropFilter: 'blur(24px)',
         borderRight: '1px solid rgba(255,255,255,0.06)',
       }}
     >
-      <nav className="flex-1 px-3 py-4 flex flex-col gap-0.5 overflow-y-auto">
-        {visible.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setPage(id)}
-            className={`sidebar-item${page === id ? ' active' : ''}`}
-          >
-            <Icon size={16} />
-            {label}
-          </button>
+      {/* Nav buttons */}
+      <nav style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8, overflowY: 'auto', paddingTop: 24 }}>
+
+        {NAV_MAIN.map(({ id, label, Icon }) => (
+          <NavItem key={id} id={id} label={label} Icon={Icon} active={page === id} onClick={setPage} />
         ))}
+
+        {isAuth && (
+          <>
+            <div className="divider" style={{ margin: '8px 0' }} />
+            {NAV_AUTH.map(({ id, label, Icon }) => (
+              <NavItem key={id} id={id} label={label} Icon={Icon} active={page === id} onClick={setPage} />
+            ))}
+          </>
+        )}
+
+        {!isAuth && (
+          <>
+            <div className="divider" style={{ margin: '8px 0' }} />
+            {NAV_GUEST.map(({ id, label, Icon }) => (
+              <NavItem key={id} id={id} label={label} Icon={Icon} active={page === id} onClick={setPage} />
+            ))}
+          </>
+        )}
       </nav>
 
-      {/* Status panel */}
-      <div className="px-3 pb-4">
-        <div
-          className="rounded-xl p-3 text-xs"
-          style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}
-        >
-          <div className="flex items-center gap-1.5 mb-2.5">
-            <Wifi size={11} className="text-white/30" />
-            <span className="text-white/40 font-semibold uppercase tracking-wider text-[10px]">System</span>
-          </div>
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-white/30">Auth</span>
-              <span className="flex items-center gap-1" style={{ color: isAuth ? '#34d399' : 'rgba(255,255,255,0.25)' }}>
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ background: isAuth ? '#34d399' : 'rgba(255,255,255,0.2)' }}
-                />
-                {isAuth ? 'Active' : 'Guest'}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-white/30">API</span>
-              <span className="text-white/40">localhost</span>
-            </div>
-          </div>
+      {/* Footer promo */}
+      <div
+        style={{
+          borderRadius: 12,
+          padding: '14px',
+          background: 'linear-gradient(135deg,rgba(99,102,241,0.12),rgba(79,70,229,0.06))',
+          border: '1px solid rgba(99,102,241,0.18)',
+          marginTop: 16,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+          <Sparkles size={13} style={{ color: '#818cf8' }} />
+          <span style={{ fontSize: 12, fontWeight: 600, color: '#a5b4fc' }}>VTUBE</span>
         </div>
+        <p style={{ fontSize: 11, lineHeight: 1.6, color: 'rgba(255,255,255,0.35)', margin: 0 }}>
+          {isAuth ? 'Upload & share your videos with the world.' : 'Sign in to upload and manage your videos.'}
+        </p>
+        {!isAuth && (
+          <button
+            onClick={() => setPage('register')}
+            className="btn-primary"
+            style={{ marginTop: 10, width: '100%', fontSize: 12, padding: '6px 0', borderRadius: 8 }}
+          >
+            Get started
+          </button>
+        )}
       </div>
     </aside>
   );
